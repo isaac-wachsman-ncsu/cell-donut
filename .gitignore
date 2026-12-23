@@ -1,6 +1,12 @@
-grid_search/
+__pycache__/
+*.py[cod]
+.DS_Store
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+data_cache/
+runs/
 adata_wangle.h5ad
-grid_search/
-adata_wangle.h5ad
-grid_out/
-grid_out_2_initfalse/
+grid_out*/

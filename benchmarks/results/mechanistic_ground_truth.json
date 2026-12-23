@@ -1,0 +1,96 @@
+{
+  "source": "datasets/synthetic/cellcycle_limitcycle_scrna.h5ad",
+  "shape": [
+    3000,
+    8
+  ],
+  "period_hours": 24.979356158703983,
+  "phase_agreement": 0.9247380353055774,
+  "median_velocity_cosine": 0.972823995626119,
+  "relative_speed_l2_error": 0.248676135533342,
+  "diagnostics": {
+    "dominance_ratio": 95.26826683883262,
+    "triangles_checked": 1859873,
+    "harmonic_energy": 1.4200427931075421,
+    "rips_edges": 36915,
+    "components": 1,
+    "integer_lift_valid": true,
+    "lsqr_status": 2,
+    "marginal_residual": 7.000255689451444e-07,
+    "forward_mass": 0.9861506238544129,
+    "mean_mass_step": 0.03886548810313754,
+    "mean_forward_angle": 0.24419868851187349,
+    "sampling_design": "natural",
+    "importance_weighted": false,
+    "empty_bin_fraction": 0.0,
+    "median_curve_residual": 0.19057008004003717,
+    "minimum_extension_concentration": 0.9370151480933312,
+    "phase_supported_fraction": 1.0,
+    "neural_refinement": false,
+    "transport_time_step": 0.970834869610145,
+    "coordinate_space": "normalized_fit",
+    "time_unit": "user_period_units",
+    "median_winding": 1.0000020305117323,
+    "median_cycle_closure": 0.00013604596490530187,
+    "mean_trajectory_curve_distance": 4.64997555853545e-05,
+    "relative_flux_rmse": 1.6982579579439295e-16,
+    "minimum_on_cycle_speed": 0.10954449958928456,
+    "quality_flags": [],
+    "quality_passed": true
+  },
+  "config": {
+    "preprocessing": {
+      "input_kind": "coordinates",
+      "n_components": 5,
+      "max_features": 2000,
+      "scale_genes": false,
+      "library_size": 10000.0
+    },
+    "topology": {
+      "knn": 30,
+      "corrected": true,
+      "max_points": 400,
+      "prime": 47,
+      "cocycle_rank": 0,
+      "scale_fraction": 0.85,
+      "edge_weighting": "density",
+      "threshold": null
+    },
+    "cycle": {
+      "bins": 32,
+      "smoothing": 1.0,
+      "bandwidth": 0.25,
+      "density_floor": 0.05,
+      "grid_size": 256,
+      "period": 24.979356158703983,
+      "orientation": 1,
+      "attraction": 1.0
+    },
+    "transport": {
+      "regularization": 0.2,
+      "angle_weight": 1.0,
+      "max_angle": 0.8,
+      "barrier": 50.0,
+      "iterations": 5000,
+      "time_step": null
+    },
+    "training": {
+      "epochs": 0,
+      "init_epochs": 50,
+      "hidden": 32,
+      "learning_rate": 0.001,
+      "steps": 32,
+      "batch_size": 32,
+      "sinkhorn_reg": 0.05,
+      "sinkhorn_iterations": 60,
+      "kinetic_weight": 0.0001,
+      "stationarity_weight": 1.0,
+      "alignment_weight": 0.1,
+      "cycle_weight": 1.0,
+      "flux_weight": 10.0,
+      "anchor_weight": 1.0,
+      "device": "cpu"
+    },
+    "seed": 0
+  }
+}

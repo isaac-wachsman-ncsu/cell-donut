@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cell-donut"
+version = "0.2.1"
+description = "Spectral persistent cohomology and transport for cyclic single-cell dynamics"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "scikit-learn>=1.3", "ripser>=0.6.8", "POT>=0.9.4", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+train = ["torch>=2.4"]
+singlecell = ["anndata>=0.10", "pandas>=2.0", "h5py>=3.9"]
+notebook = ["nbformat>=5", "nbclient>=0.10", "ipykernel>=6"]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["cell_donut*", "velocity_ot*"]
+exclude = ["tests*", "benchmarks*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error::RuntimeWarning:cell_donut.*"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

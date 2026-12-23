@@ -1,0 +1,94 @@
+{
+  "config": {
+    "preprocessing": {
+      "input_kind": "counts",
+      "n_components": 5,
+      "max_features": 1000,
+      "scale_genes": false,
+      "library_size": 10000.0
+    },
+    "topology": {
+      "knn": 15,
+      "corrected": true,
+      "max_points": 400,
+      "prime": 47,
+      "cocycle_rank": 0,
+      "scale_fraction": 0.85,
+      "edge_weighting": "density",
+      "threshold": null
+    },
+    "cycle": {
+      "speed_profile": "constant",
+      "bins": 32,
+      "smoothing": 1.0,
+      "bandwidth": 0.25,
+      "density_floor": 0.05,
+      "grid_size": 256,
+      "period": 1.0,
+      "orientation": 1,
+      "attraction": 1.0
+    },
+    "transport": {
+      "regularization": 0.2,
+      "angle_weight": 1.0,
+      "max_angle": 0.8,
+      "barrier": 50.0,
+      "iterations": 5000,
+      "time_step": null
+    },
+    "training": {
+      "epochs": 0,
+      "init_epochs": 50,
+      "hidden": 32,
+      "learning_rate": 0.001,
+      "steps": 32,
+      "batch_size": 32,
+      "sinkhorn_reg": 0.05,
+      "sinkhorn_iterations": 60,
+      "kinetic_weight": 0.0001,
+      "stationarity_weight": 1.0,
+      "alignment_weight": 0.1,
+      "cycle_weight": 1.0,
+      "flux_weight": 10.0,
+      "anchor_weight": 1.0,
+      "device": "cpu"
+    },
+    "seed": 0
+  },
+  "diagnostics": {
+    "dominance_ratio": 1.1609646437436068,
+    "triangles_checked": 188895,
+    "harmonic_energy": 0.29155251104594104,
+    "rips_edges": 12673,
+    "components": 1,
+    "integer_lift_valid": true,
+    "lsqr_status": 2,
+    "marginal_residual": 1.123999603894893e-09,
+    "forward_mass": 0.9376628127775551,
+    "mean_mass_step": 0.06733719996847275,
+    "mean_forward_angle": 0.42309209433474954,
+    "sampling_design": "unknown",
+    "importance_weighted": false,
+    "empty_bin_fraction": 0.0,
+    "median_curve_residual": 0.6056135998497458,
+    "minimum_extension_concentration": 0.15868554249322697,
+    "phase_supported_fraction": 0.99,
+    "neural_refinement": false,
+    "transport_time_step": 0.06733719996847275,
+    "coordinate_space": "normalized_fit",
+    "time_unit": "user_period_units",
+    "speed_profile": "constant",
+    "speed_interpretation": "chosen_geometric_clock",
+    "median_winding": 0.9999429688008002,
+    "median_cycle_closure": 0.006272633465463049,
+    "mean_trajectory_curve_distance": 0.002270579213175605,
+    "relative_flux_rmse": 0.9018551951817697,
+    "minimum_on_cycle_speed": 7.060856949006969,
+    "quality_flags": [
+      "weak_h1_dominance",
+      "large_curve_residual"
+    ],
+    "quality_passed": false
+  },
+  "history": {}
+}

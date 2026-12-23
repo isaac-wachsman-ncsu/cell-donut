@@ -1,0 +1,191 @@
+{
+  "dataset": "mesc",
+  "shape": [
+    288,
+    38293
+  ],
+  "source": {
+    "accession": "E-MTAB-2805",
+    "source_revision": "4bd7f136680108d28e4d07e627cda7cd4a242e64",
+    "input_kind": "tpm",
+    "sampling_design": "stratified",
+    "shape": [
+      288,
+      38293
+    ],
+    "sha256": {
+      "mesc-tpm-value.bin": "55994138b414d7904ac2b1d9e51a131768bebafab71767db95ca4e5194dc8fc1",
+      "mesc-tpm-name.txt": "d41e53206b07c3cbe32b7e52c92eed264a55987d4e97a21acb30a42d2052bdf9",
+      "mesc-tpm-label.txt": "4aa21970e389f2491143b5d99fcd6c98fef0ec26ae6a52cd7ec4bb8ffac5f327"
+    }
+  },
+  "config": {
+    "preprocessing": {
+      "input_kind": "tpm",
+      "n_components": 5,
+      "max_features": 1000,
+      "scale_genes": false,
+      "library_size": 10000.0
+    },
+    "topology": {
+      "knn": 10,
+      "corrected": true,
+      "max_points": 400,
+      "prime": 47,
+      "cocycle_rank": 0,
+      "scale_fraction": 0.85,
+      "edge_weighting": "density",
+      "threshold": null
+    },
+    "cycle": {
+      "speed_profile": "constant",
+      "bins": 32,
+      "smoothing": 1.0,
+      "bandwidth": 0.25,
+      "density_floor": 0.05,
+      "grid_size": 256,
+      "period": 1.0,
+      "orientation": 1,
+      "attraction": 1.0
+    },
+    "transport": {
+      "regularization": 0.2,
+      "angle_weight": 1.0,
+      "max_angle": 0.8,
+      "barrier": 50.0,
+      "iterations": 5000,
+      "time_step": null
+    },
+    "training": {
+      "epochs": 0,
+      "init_epochs": 50,
+      "hidden": 32,
+      "learning_rate": 0.001,
+      "steps": 32,
+      "batch_size": 32,
+      "sinkhorn_reg": 0.05,
+      "sinkhorn_iterations": 60,
+      "kinetic_weight": 0.0001,
+      "stationarity_weight": 1.0,
+      "alignment_weight": 0.1,
+      "cycle_weight": 1.0,
+      "flux_weight": 10.0,
+      "anchor_weight": 1.0,
+      "device": "cpu"
+    },
+    "seed": 0
+  },
+  "loop_following": {
+    "loop_following_score": -0.2784336052323866,
+    "loop_following_passed": true,
+    "loop_following_flags": [],
+    "circulating_seed_fraction": 1.0,
+    "median_abs_winding": 2.9817669965436924,
+    "reverse_step_fraction": 0.00016276041666666666,
+    "tail_curve_distance_p95": 0.06637390571517847,
+    "observed_loop_tube_radius": 0.6915659036241412,
+    "trajectory_to_data_distance": 0.20120796967748522,
+    "data_to_trajectory_distance": 0.4647006053145096,
+    "trajectory_support_ratio": 0.5508132139966339,
+    "data_coverage_ratio": 1.272132681273748,
+    "integration_aliasing_flag": false,
+    "initial_projection_phase_jump": true,
+    "evaluation_periods": 3,
+    "steps_per_period": 256,
+    "n_seeds": 16,
+    "seed_indices": [
+      4,
+      11,
+      20,
+      49,
+      74,
+      85,
+      140,
+      143,
+      173,
+      174,
+      183,
+      210,
+      229,
+      232,
+      259,
+      278
+    ]
+  },
+  "resolution_comparison": {
+    "128": {
+      "loop_following_score": -0.2748883498333812,
+      "loop_following_passed": true,
+      "loop_following_flags": [],
+      "circulating_seed_fraction": 1.0,
+      "median_abs_winding": 2.981700731017564,
+      "reverse_step_fraction": 0.0,
+      "tail_curve_distance_p95": 0.06390846078181901,
+      "observed_loop_tube_radius": 0.6915659036241412,
+      "trajectory_to_data_distance": 0.2006987951838115,
+      "data_to_trajectory_distance": 0.4658765230188553,
+      "trajectory_support_ratio": 0.5494193326320186,
+      "data_coverage_ratio": 1.275351793375343,
+      "integration_aliasing_flag": false,
+      "initial_projection_phase_jump": true,
+      "evaluation_periods": 3,
+      "steps_per_period": 128,
+      "n_seeds": 16,
+      "seed_indices": [
+        4,
+        11,
+        20,
+        49,
+        74,
+        85,
+        140,
+        143,
+        173,
+        174,
+        183,
+        210,
+        229,
+        232,
+        259,
+        278
+      ]
+    },
+    "256": {
+      "loop_following_score": -0.2784336052323866,
+      "loop_following_passed": true,
+      "loop_following_flags": [],
+      "circulating_seed_fraction": 1.0,
+      "median_abs_winding": 2.9817669965436924,
+      "reverse_step_fraction": 0.00016276041666666666,
+      "tail_curve_distance_p95": 0.06637390571517847,
+      "observed_loop_tube_radius": 0.6915659036241412,
+      "trajectory_to_data_distance": 0.20120796967748522,
+      "data_to_trajectory_distance": 0.4647006053145096,
+      "trajectory_support_ratio": 0.5508132139966339,
+      "data_coverage_ratio": 1.272132681273748,
+      "integration_aliasing_flag": false,
+      "initial_projection_phase_jump": true,
+      "evaluation_periods": 3,
+      "steps_per_period": 256,
+      "n_seeds": 16,
+      "seed_indices": [
+        4,
+        11,
+        20,
+        49,
+        74,
+        85,
+        140,
+        143,
+        173,
+        174,
+        183,
+        210,
+        229,
+        232,
+        259,
+        278
+      ]
+    }
+  }
+}

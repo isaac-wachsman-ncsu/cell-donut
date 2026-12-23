@@ -1,0 +1,60 @@
+{
+  "source": {
+    "accession": "E-MTAB-2805",
+    "source_revision": "4bd7f136680108d28e4d07e627cda7cd4a242e64",
+    "input_kind": "tpm",
+    "sampling_design": "stratified",
+    "shape": [
+      288,
+      38293
+    ],
+    "sha256": {
+      "mesc-tpm-value.bin": "55994138b414d7904ac2b1d9e51a131768bebafab71767db95ca4e5194dc8fc1",
+      "mesc-tpm-name.txt": "d41e53206b07c3cbe32b7e52c92eed264a55987d4e97a21acb30a42d2052bdf9",
+      "mesc-tpm-label.txt": "4aa21970e389f2491143b5d99fcd6c98fef0ec26ae6a52cd7ec4bb8ffac5f327"
+    }
+  },
+  "n_cells": 288,
+  "subset_seed": 0,
+  "trials": [
+    {
+      "pca": 5,
+      "knn": 10,
+      "scale_fraction": 0.85,
+      "status": "ok",
+      "diagnostics": {
+        "dominance_ratio": 2.1721168488604037,
+        "triangles_checked": 60975,
+        "harmonic_energy": 0.15348468190258857,
+        "rips_edges": 5903,
+        "components": 1,
+        "integer_lift_valid": true,
+        "lsqr_status": 2
+      },
+      "phase_label_silhouette": 0.06751167085591593
+    },
+    {
+      "pca": 5,
+      "knn": 30,
+      "scale_fraction": 0.85,
+      "status": "ok",
+      "diagnostics": {
+        "dominance_ratio": 1.4803412729664982,
+        "triangles_checked": 55676,
+        "harmonic_energy": 0.05832439954494065,
+        "rips_edges": 5606,
+        "components": 1,
+        "integer_lift_valid": true,
+        "lsqr_status": 2
+      },
+      "phase_label_silhouette": 0.05657126889266886
+    },
+    {
+      "pca": 20,
+      "knn": 30,
+      "scale_fraction": 0.85,
+      "status": "failed",
+      "error": "ValueError: Selected Rips complex is disconnected; increase scale_fraction within the lifetime."
+    }
+  ]
+}

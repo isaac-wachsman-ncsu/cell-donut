@@ -1,0 +1,157 @@
+{
+  "source": {
+    "accession": "E-MTAB-2805",
+    "source_revision": "4bd7f136680108d28e4d07e627cda7cd4a242e64",
+    "input_kind": "tpm",
+    "sampling_design": "stratified",
+    "shape": [
+      288,
+      38293
+    ],
+    "sha256": {
+      "mesc-tpm-value.bin": "55994138b414d7904ac2b1d9e51a131768bebafab71767db95ca4e5194dc8fc1",
+      "mesc-tpm-name.txt": "d41e53206b07c3cbe32b7e52c92eed264a55987d4e97a21acb30a42d2052bdf9",
+      "mesc-tpm-label.txt": "4aa21970e389f2491143b5d99fcd6c98fef0ec26ae6a52cd7ec4bb8ffac5f327"
+    }
+  },
+  "trials": [
+    {
+      "features": "variable",
+      "pca": 5,
+      "knn": 10,
+      "status": "ok",
+      "group_concentration": 0.49902794199633077,
+      "diagnostics": {
+        "dominance_ratio": 2.1721168488604037,
+        "triangles_checked": 60975,
+        "harmonic_energy": 0.15348468190258857,
+        "rips_edges": 5903,
+        "components": 1,
+        "integer_lift_valid": true,
+        "lsqr_status": 2
+      }
+    },
+    {
+      "features": "variable",
+      "pca": 5,
+      "knn": 30,
+      "status": "ok",
+      "group_concentration": 0.5946764668967899,
+      "diagnostics": {
+        "dominance_ratio": 1.4803412729664982,
+        "triangles_checked": 55676,
+        "harmonic_energy": 0.05832439954494065,
+        "rips_edges": 5606,
+        "components": 1,
+        "integer_lift_valid": true,
+        "lsqr_status": 2
+      }
+    },
+    {
+      "features": "variable",
+      "pca": 5,
+      "knn": 60,
+      "status": "ok",
+      "group_concentration": 0.7750781313944411,
+      "diagnostics": {
+        "dominance_ratio": 1.4199619615117958,
+        "triangles_checked": 81254,
+        "harmonic_energy": 0.05760887375638638,
+        "rips_edges": 6308,
+        "components": 1,
+        "integer_lift_valid": true,
+        "lsqr_status": 2
+      }
+    },
+    {
+      "features": "variable",
+      "pca": 20,
+      "knn": 10,
+      "status": "failed",
+      "error": "Selected Rips complex is disconnected; increase scale_fraction within the lifetime."
+    },
+    {
+      "features": "variable",
+      "pca": 20,
+      "knn": 30,
+      "status": "failed",
+      "error": "Selected Rips complex is disconnected; increase scale_fraction within the lifetime."
+    },
+    {
+      "features": "variable",
+      "pca": 20,
+      "knn": 60,
+      "status": "failed",
+      "error": "Selected Rips complex is disconnected; increase scale_fraction within the lifetime."
+    },
+    {
+      "features": "cycle_genes",
+      "pca": 5,
+      "knn": 10,
+      "status": "ok",
+      "group_concentration": 0.626564273834077,
+      "diagnostics": {
+        "dominance_ratio": 1.1418131127403106,
+        "triangles_checked": 47075,
+        "harmonic_energy": 0.132289608167398,
+        "rips_edges": 5238,
+        "components": 1,
+        "integer_lift_valid": true,
+        "lsqr_status": 2
+      }
+    },
+    {
+      "features": "cycle_genes",
+      "pca": 5,
+      "knn": 30,
+      "status": "ok",
+      "group_concentration": 0.6427118475632206,
+      "diagnostics": {
+        "dominance_ratio": 1.0188263478749364,
+        "triangles_checked": 20624,
+        "harmonic_energy": 0.14019512090831746,
+        "rips_edges": 3384,
+        "components": 1,
+        "integer_lift_valid": true,
+        "lsqr_status": 2
+      }
+    },
+    {
+      "features": "cycle_genes",
+      "pca": 5,
+      "knn": 60,
+      "status": "ok",
+      "group_concentration": 0.615255724251842,
+      "diagnostics": {
+        "dominance_ratio": 1.228821360242943,
+        "triangles_checked": 38166,
+        "harmonic_energy": 0.12055516035421751,
+        "rips_edges": 4082,
+        "components": 1,
+        "integer_lift_valid": true,
+        "lsqr_status": 2
+      }
+    },
+    {
+      "features": "cycle_genes",
+      "pca": 20,
+      "knn": 10,
+      "status": "failed",
+      "error": "Selected Rips complex is disconnected; increase scale_fraction within the lifetime."
+    },
+    {
+      "features": "cycle_genes",
+      "pca": 20,
+      "knn": 30,
+      "status": "failed",
+      "error": "Selected Rips complex is disconnected; increase scale_fraction within the lifetime."
+    },
+    {
+      "features": "cycle_genes",
+      "pca": 20,
+      "knn": 60,
+      "status": "failed",
+      "error": "Selected Rips complex is disconnected; increase scale_fraction within the lifetime."
+    }
+  ]
+}

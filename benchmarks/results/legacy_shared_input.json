@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "legacy_parameters": {
+    "hidden_dims": [
+      32,
+      32
+    ],
+    "layer_norm": false,
+    "n_steps": 32,
+    "method": "rk4",
+    "T": 1.0,
+    "knn": 15,
+    "intrinsic_dim": 1,
+    "init": true,
+    "init_epochs": 20,
+    "init_reg": 0.2,
+    "init_angle_delta": 0.8,
+    "stationarity_burnin_loops": 0,
+    "stationarity_n_points": 24,
+    "sinkhorn_iter": 30,
+    "seed": 0,
+    "device": "cpu",
+    "verbose": false
+  },
+  "epochs": 10,
+  "phase_source": "new spectral topology, shared fit coordinates",
+  "diagnostics": {
+    "median_winding": 0.03237207057591049,
+    "median_cycle_closure": 0.20207691441551118,
+    "mean_trajectory_curve_distance": 0.025595862392195076,
+    "relative_flux_rmse": 0.9709945404086892,
+    "minimum_on_cycle_speed": 0.13269756734371185
+  },
+  "elapsed_seconds": 2.0619781017303467
+}
