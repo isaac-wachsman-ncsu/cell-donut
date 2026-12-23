@@ -1,130 +1,122 @@
-# velocity_ot
+# Cell Donut
 
-Learn an **autonomous velocity field** `v_φ : ℝ^D → ℝ^D` whose flow matches an
-underlying **cyclic dynamical system**, from a single snapshot of that system's
-**stationary distribution**. Built on PyTorch and [POT](https://pythonot.github.io/)
-(Python Optimal Transport), with first-class [`anndata`](https://anndata.readthedocs.io/)
-integration.
+**Start with loop-following:** use `CellDonut(PipelineConfig.loop_following())`.
+This chooses a simple constant ambient speed and attraction toward the loop.
+The primary test is sustained circulation from observed cells, with little
+drift and adequate support/coverage of the data. Physical speed and biological
+phase accuracy are secondary checks. Spectral persistence and graph OT are retained.
 
-The data are assumed to be i.i.d. samples from the stationary (time-invariant)
-distribution of a system whose state cycles with period `T`. We recover the
-per-point velocity that generates that cycle.
-
-## Installation
-Using conda is the preferred way to install dependencies for this package.
-To install the velocity_ot package, navigate to your desired installation location in a terminal and run the following commands:
-
-```bash
-git clone https://github.com/isaac-wachsman-ncsu/cell-donut.git
-conda create --name cell-donut python=3.10.20
-conda activate cell-donut
-pip install -r requirements.txt
-```
-
-Drop the `velocity_ot/` package on your `PYTHONPATH` and `import velocity_ot`.
-
-## Quick start
+See **[examples/02_loop_following.ipynb](examples/02_loop_following.ipynb)** for an
+executed walkthrough that compares settings across seeds and selects a
+configuration using these geometric criteria.
 
 ```python
-import velocity_ot as vo
+from cell_donut import CellDonut, PipelineConfig
+from cell_donut.plotting import plot_loop_following
 
-est = vo.VelocityFieldEstimator(intrinsic_dim=1)   # 1 -> data live on a circle
-est.fit(adata, spatial_key="X_spatial", theta_key="theta", n_epochs=200)
-
-adata.obsm["velocity_field"]   # fitted velocities, shape [N, D]
-est.predict(new_points)        # evaluate v_φ at arbitrary out-of-sample points
+model = CellDonut(PipelineConfig.loop_following()).fit(X)
+plot_loop_following(model)               # observed-cell starts, several cycles
+model.evaluate_loop_following()          # no physical-speed or label score
 ```
 
-## AnnData contract
+Recover a cell-cycle loop, circular coordinates, and cyclic velocities from a
+cells-by-features matrix. The topology pipeline uses **corrected effective
+resistance, persistence diagrams, integer cocycles, and harmonic smoothing**.
 
-| Role | Location | Shape |
-|------|----------|-------|
-| Coordinates `x` (input) | `adata.obsm[spatial_key]` | `[N, D]` |
-| Circular coordinate `θ` (input, radians) | `adata.obsm[theta_key]` | `[N]` or `[N, 1]` |
-| Fitted velocity field (output) | `adata.obsm[velocity_key]` | `[N, D]` |
-| Estimated `∇θ` (output) | `adata.obsm[grad_theta_out_key]` | `[N, D]` |
-| Loss history + config (output) | `adata.uns["velocity_ot"]` | dict |
+Version 0.2 provides an array-first `cell_donut` API. The earlier `velocity_ot`
+package remains available for comparison; its old notebooks and experimental
+outputs are isolated in `legacy_examples/`. This is a research implementation,
+not a guarantee that every expression matrix contains an identifiable cycle.
 
-## The objective
-
-The field minimises a weighted sum of four terms:
-
-```
-L = λ₁·L_KE + λ₂·L_OT_global + λ₃·L_align + λ₄·L_OT_sub
-```
-
-- **`L_KE` — kinetic energy.** The mean action `∫₀ᵀ ½‖v‖² dt` accumulated as
-  points flow through one cycle (trapezoidal rule over the ODE trajectory).
-  Regularises toward the gentlest flow.
-- **`L_OT_global` — stationarity.** Sinkhorn divergence between the initial
-  cloud `X₀` and the cloud evolved over one full cycle `X_T`. Since the
-  distribution is stationary, `X₀ ≈ X_T`.
-- **`L_align` — angular alignment.** `1 − cos(v_φ(x), ∇θ(x))`, averaged over
-  points. Fixes the *rotational direction*; scale-invariant. `∇θ` is estimated
-  from the circular coordinate by `circular_gradient.py` (local weighted
-  least-squares on wrapped edge differences).
-- **`L_OT_sub` — temporal anchor.** Optional. For a labelled sub-population with
-  known targets at an intermediate time `t'`, the Sinkhorn divergence between
-  the model-evolved sub-population and those targets. Ties latent time to
-  physical cycle time and thereby fixes the field's *speed*.
-
-Alignment and global-OT together pin down direction and shape but leave the
-speed loosely determined; supply a sub-population (`sub_source`, `sub_target`,
-`sub_time`) to anchor the physical speed.
-
-## Plotting
-
-`velocity_ot.plotting` visualises a fitted estimator (or a bare velocity
-module):
-
-```python
-import velocity_ot as vo
-
-vo.plot_loss_history(est)                                  # training curves
-vo.plot_velocity_field(est, adata.obsm["X_spatial"])       # streamplot / quiver
-vo.plot_trajectories(est, X=adata.obsm["X_spatial"], T=1.0, n_steps=120)
-
-# raw trajectory array for your own analysis: [n_steps+1, n_seeds, D]
-traj, times = vo.integrate_trajectories(est, seeds, T=1.0, n_steps=100)
-```
-
-Trajectories are integrated forward through the autonomous field and coloured
-by time (start ○ → end ★). The styling is adapted from CytoBridge's `plot.py`.
-
-## Demo notebook
-
-`velocity_ot_demo.ipynb` runs the whole pipeline — load data, fit, inspect the
-field, integrate and plot trajectories — on a synthetic rotating ring, with a
-clearly marked cell for plugging in your own `AnnData`.
-
-## Module layout
-
-- `models.py` — `VelocityNet`, a configurable MLP `ℝ^D → ℝ^D` (arbitrary `D`,
-  choice of activation, optional layer-norm and residuals).
-- `dynamics.py` — `integrate` / `ODEIntegrator`, fixed-step Euler or RK4 that is
-  fully differentiable and also returns node velocities for the KE term.
-- `losses.py` — the four loss terms and a numerically robust, differentiable
-  `sinkhorn_divergence` (log-domain solver via POT's PyTorch backend).
-- `solver.py` — `VelocityFieldEstimator`, the `.fit(adata, ...)` training loop
-  (Adam/AdamW), plus a runnable example under `if __name__ == "__main__"`.
-- `plotting.py` — velocity-field, trajectory and loss-curve plots.
-- `circular_gradient.py` — the provided `∇θ` estimator (reused unchanged).
-
-## Notes on numerics
-
-Entropic OT is computed with POT's **log-stabilised** Sinkhorn
-(`method="sinkhorn_log"`), and cost matrices are rescaled to an `O(1)` scale so
-the regularisation `reg` behaves consistently. This avoids the primal-domain
-underflow that otherwise makes small-`reg` Sinkhorn silently return zero.
-
-Everything is **device-agnostic**: pass `device="cuda"` (or leave `device=None`
-to auto-select) and all tensors and modules move accordingly.
-
-## Run the example
+## Install
 
 ```bash
-python -m velocity_ot.solver
+pip install -e ".[train,singlecell,notebook,test]"
 ```
 
-Fits a rotating-ring toy for 5 epochs and prints that the learned field is
-rotational (`cos(v, +θ) ≈ 1`).
+For a CPU-only PyTorch installation, install the appropriate CPU wheel from
+[PyTorch](https://pytorch.org/get-started/locally/) before installing extras.
+The base package can recover topology and baseline dynamics without PyTorch.
+
+## Start with a reproducible example
+
+```python
+from cell_donut import CellDonut, synthetic_cycle
+from cell_donut.plotting import plot_diagnostics
+
+data = synthetic_cycle(n_cells=300, n_features=12, seed=0)
+model = CellDonut().fit(data.X, sampling_design="natural")
+result = model.result_
+
+result.theta                    # [cells], radians in [0, 2*pi)
+result.cycle.points             # [grid, fit_dimensions], recovered loop
+result.velocity                 # [cells, fit_dimensions], fit units / time
+result.topology.diagrams        # H0 and H1 persistence diagrams
+result.transport.plan           # static entropic transport on landmarks
+model.predict(data.X[:10])      # INPUT feature space -> FIT-space velocities
+plot_diagnostics(model)         # six panels, same projection and coordinate space
+result.save("runs/example")     # arrays + exact configuration and diagnostics
+```
+
+Run **[examples/01_pipeline.ipynb](examples/01_pipeline.ipynb)** for an executed,
+visual walkthrough, including graph transport, neural training, ground-truth
+checks, local prediction, and tuning. It runs without downloading real data.
+
+## Declare expression units
+
+```python
+from cell_donut import PipelineConfig, PreprocessConfig
+
+config = PipelineConfig(preprocessing=PreprocessConfig(input_kind="counts"))
+model = CellDonut(config).fit_anndata(adata, layer="counts")
+output = model.write_anndata(adata)  # returns a copy; explicit opt-in for inplace
+```
+
+Choose `counts`, `tpm`, `log`, or `coordinates`; values are never guessed.
+Raw counts get library-size normalization and log1p; TPM gets log1p only.
+Preprocessing is fitted once and reused at prediction. Feature names/order
+must remain identical. See [the API contract](docs/api.md).
+
+## Optional neural refinement
+
+```python
+from cell_donut import TrainingConfig
+
+config = PipelineConfig(training=TrainingConfig(epochs=100, init_epochs=50))
+model = CellDonut(config).fit(data.X, sampling_design="natural")
+```
+
+Graph OT is always computed and is used to warm-start the neural model when
+training is enabled. The new model learns a positive, period-normalized speed
+profile along the recovered curve, with an explicit off-curve attraction term.
+`epochs=0` is a deliberate inspectable baseline, not a neural fit.
+
+## Sampling and scientific interpretation
+
+Inverse-density speed assumes steady closed-loop circulation with no sources,
+sinks, growth correction, or biased sampling. A chosen period sets time units;
+without measured timing these are relative units. Stage-sorted mESC data are
+suitable for topology/order checks but require sampling correction before
+interpreting density as residence time:
+
+```python
+model = CellDonut(config).fit_coordinates(X)
+model.theta_                    # no speed assumption needed
+model.topology_.diagrams
+```
+
+Unseen angles are local interpolations with support checks. Velocities away
+from the observed loop are a modeling extension, not measured biological facts.
+
+## Read next
+
+- [Mathematics and every method change](docs/mathematics.md)
+- [Input/output contract](docs/api.md)
+- [Public datasets and reproducible loading](docs/datasets.md)
+- [Stage-by-stage tuning](docs/tuning.md)
+- [Validation and limitations](docs/validation.md)
+
+```bash
+python -m pytest -q
+python benchmarks/run_synthetic.py
+```

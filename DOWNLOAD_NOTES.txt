@@ -1,0 +1,9 @@
+Cell Donut 0.2.1
+
+Includes the package source, documentation, executed notebooks, tests, benchmark results and bundled synthetic data.
+Old generated grid-search image archives and a redundant historical code ZIP are omitted to keep this download smaller.
+
+After extracting, open a terminal inside cell-donut and run:
+python -m pip install -e ".[train,singlecell,notebook,test]"
+
+Start with examples/02_loop_following.ipynb.
